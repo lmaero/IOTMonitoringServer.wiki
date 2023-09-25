@@ -34,6 +34,7 @@
 > Los colores aplicados principalmente a los gráficos de tipo time series no permite analizar fácilmente cuales valores están fuera del rango normal, por lo tanto, se propone la división por zonas que indique que valores han estado dentro del rango normal, y cuales fuera del mismo. Así mismo se correlacionan los gráficos gauge y time series con la misma gama de colores como se muestra a continuación:
 <img width="1840" alt="image" src="https://github.com/lmaero/IOTMonitoringServer/assets/60992168/cb76b540-9059-4451-973f-73a3f2029707">
 
+> Se actualizaron las unidades de medida de los gráficos tipo time series, como se evidencia en la imagen anterior.
 
 3. ¿Qué ventajas/desventajas sobre las consultas trae consigo el uso del patrón Blob en el almacenamiento?
 4. ¿Qué ventajas/desventajas tiene el uso de un patrón de actualización tipo "pull" como Grafana?
