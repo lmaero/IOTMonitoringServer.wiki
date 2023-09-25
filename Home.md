@@ -37,6 +37,43 @@
 > Se actualizaron las unidades de medida de los gráficos tipo time series, como se evidencia en la imagen anterior.
 
 3. ¿Qué ventajas/desventajas sobre las consultas trae consigo el uso del patrón Blob en el almacenamiento?
+
+**Ventajas:**
+
+> Escalabilidad: suelen ser sistemas altamente escalables puesto que pueden manejar grandes cantidades de datos sin problemas, lo que es esencial para aplicaciones que requieren almacenamiento de grandes volúmenes de datos.
+
+> Eficiencia de almacenamiento: normalmente están optimizados para el almacenamiento eficiente, lo que puede resultar en un menor costo de almacenamiento en comparación con otros tipos de almacenamiento.
+
+> Eficiencia en las consultas: las consultas a los datos almacenados con este patrón son altamente eficientes en comparación con esquemas o estructuras tradicionales.
+
+**Desventajas:**
+
+> Estructura: la estructura de este patrón agrega complejidad a la estructura de los datos y las respectivas relaciones entre estos, dificultando en ocasiones la búsqueda y análisis de datos, requiriendo consultas de mayor complejidad
+
+> Dificultad para realizar consultas avanzadas: Si se necesita realizar consultas complejas sobre los datos almacenados, puede ser necesario recuperar los datos y procesarlos externamente, lo que puede ser ineficiente en términos de rendimiento.
+
 4. ¿Qué ventajas/desventajas tiene el uso de un patrón de actualización tipo "pull" como Grafana?
+
+**Ventajas:**
+
+> Control del intervalo de actualización de la información, es decir, se puede elegir si se quiere refrescar las gráficas cada 5 segundos o cada 2 horas.
+
+> Se delega la carga de la operación de consulta al cliente en este caso Grafana, en contraste un patrón push, delega la operación al servidor, que probablemente ya tiene una alta carga debido a las operaciones de procesamiento.
+
+**Desventajas:**
+
+> Se puede presentar una latencia debido al round-trip de la solicitud, a diferencia del patrón push.
+
+> La carga se delega al cliente, lo cual puede ser contraproducente en dispositivos de recursos limitados.
+
+> Si bien Grafana facilita la configuración de los intervalos y la tasa de refresco de la información, el patrón pull podría ser difícil de implementar desde ceros.
+
 5. ¿Qué impacto tiene la frecuencia de muestreo de los dispositivos loT sobre la interfaz gráfica?
+
+> Dependiendo de la frecuencia de actualización, la experiencia de usuario podría verse afectada si no se indica claramente, por ejemplo, si la frecuencia es muy baja (1h) y el usuario espera datos en tiempo real, pero no se le indica que los datos son tomados cada hora, podría fácilmente llevarlo a pensar que la aplicación no funciona, lo que lo llevaría a buscar alternativas.
+
+> La frecuencia de muestreo también influye en la precisión de los datos mostrados en la interfaz gráfica. Con una frecuencia de muestreo alta, es más probable que se capturen eventos y cambios pequeños. Con una frecuencia de muestreo baja, es posible que se pasen por alto detalles importantes en el análisis de los datos o toma de decisiones críticas.
+
 6. En el tutorial; cómo se integra Grafana con el resto de las capas del sistema loT? ;A través de APIs o fuentes de datos?
+
+> En este caso se integra a través de fuentes de datos, dado que se conecta la instancia de Timescale (PostgreSQL) como fuente de datos, y se delega la consulta a una query de SQL.
